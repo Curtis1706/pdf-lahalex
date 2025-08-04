@@ -1,0 +1,254 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 36 33% 96%; /* beige clair #F8F5F0 */
+    --foreground: 0 0% 13%; /* gris très foncé #222 */
+    --card: 0 0% 100%; /* blanc */
+    --card-foreground: 0 0% 13%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 13%;
+    --primary: 350 62% 32%; /* bordeaux foncé #8B2331 */
+    --primary-foreground: 45 48% 52%; /* doré #C9A14A */
+    --secondary: 36 33% 96%; /* beige clair */
+    --secondary-foreground: 350 62% 32%;
+    --muted: 36 33% 90%; /* beige plus foncé */
+    --muted-foreground: 0 0% 27%; /* gris #444 */
+    --accent: 45 48% 52%; /* doré #C9A14A */
+    --accent-foreground: 0 0% 13%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 350 62% 32%; /* bordeaux */
+    --input: 0 0% 100%; /* blanc pour les inputs */
+    --ring: 45 48% 52%; /* doré */
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    --background: 350 62% 20%; /* bordeaux foncé */
+    --foreground: 45 48% 52%; /* doré */
+    --card: 350 62% 25%;
+    --card-foreground: 45 48% 52%;
+    --popover: 350 62% 25%;
+    --popover-foreground: 45 48% 52%;
+    --primary: 45 48% 52%; /* doré */
+    --primary-foreground: 350 62% 32%;
+    --secondary: 350 62% 20%;
+    --secondary-foreground: 45 48% 52%;
+    --muted: 350 62% 15%;
+    --muted-foreground: 45 48% 52%;
+    --accent: 45 48% 52%;
+    --accent-foreground: 350 62% 32%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 45 48% 52%;
+    --border: 45 48% 52%;
+    --input: 45 48% 52%;
+    --ring: 45 48% 52%;
+  }
+
+  body {
+    font-family: "Inter", "Arial", "Helvetica", sans-serif;
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+  }
+}
+
+/* Scrollbar personnalisée avec couleurs Lexis */
+.custom-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: hsl(45 48% 52%) hsl(36 33% 96%);
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: hsl(36 33% 96%);
+  border-radius: 3px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: hsl(45 48% 52%);
+  border-radius: 3px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: hsl(45 48% 42%);
+}
+
+/* Responsive breakpoints améliorés */
+@media (max-width: 640px) {
+  .prose {
+    @apply text-sm;
+  }
+
+  .prose p {
+    @apply mb-3;
+  }
+
+  .truncate {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .break-words {
+    word-break: break-word;
+    overflow-wrap: break-word;
+  }
+
+  .btn-mobile {
+    min-height: 44px;
+    padding: 0.75rem 1rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .space-y-8 > * + * {
+    margin-top: 1.5rem;
+  }
+
+  .overflow-x-hidden {
+    overflow-x: hidden;
+  }
+
+  .p-3 {
+    padding: 0.75rem;
+  }
+
+  .px-3 {
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+  }
+}
+
+/* Animation pour les transitions */
+.transition-colors {
+  transition: background-color 0.15s ease-in-out, border-color 0.15s ease-in-out, color 0.15s ease-in-out;
+}
+
+.transition-transform {
+  transition: transform 0.3s ease-in-out;
+}
+
+/* Amélioration des highlights de recherche */
+mark {
+  background-color: hsl(45 48% 82%);
+  padding: 0.125rem 0.25rem;
+  border-radius: 0.25rem;
+  font-weight: 500;
+  color: hsl(0 0% 13%);
+}
+
+/* Éviter les débordements sur tous les écrans */
+* {
+  box-sizing: border-box;
+}
+
+.min-w-0 {
+  min-width: 0;
+}
+
+.overflow-hidden {
+  overflow: hidden;
+}
+
+/* Gestion des z-index pour les overlays */
+.z-40 {
+  z-index: 40;
+}
+
+.z-50 {
+  z-index: 50;
+}
+
+/* Styles pour éviter les débordements de texte */
+.text-ellipsis {
+  text-overflow: ellipsis;
+}
+
+.whitespace-nowrap {
+  white-space: nowrap;
+}
+
+/* Amélioration de la lisibilité sur petits écrans */
+@media (max-width: 480px) {
+  .text-xs {
+    font-size: 0.75rem;
+    line-height: 1rem;
+  }
+
+  .text-sm {
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+  }
+
+  .p-2 {
+    padding: 0.5rem;
+  }
+
+  .px-2 {
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+  }
+
+  .py-2 {
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+  }
+}
+
+/* Styles spécifiques Lexis */
+.lexis-search-bar {
+  background: white;
+  border: 2px solid hsl(45 48% 52%);
+  border-radius: 0.5rem;
+}
+
+.lexis-search-bar:focus-within {
+  border-color: hsl(350 62% 32%);
+  box-shadow: 0 0 0 3px hsl(45 48% 52% / 0.1);
+}
+
+.lexis-button-primary {
+  background: hsl(350 62% 32%);
+  color: white;
+  border: none;
+}
+
+.lexis-button-primary:hover {
+  background: hsl(45 48% 52%);
+  color: hsl(0 0% 13%);
+}
+
+.lexis-link {
+  color: hsl(350 62% 32%);
+  text-decoration: none;
+}
+
+.lexis-link:hover {
+  color: hsl(45 48% 52%);
+  text-decoration: underline;
+}
+
+/* Justification du texte pour les documents juridiques */
+.text-justify {
+  text-align: justify;
+  text-justify: inter-word;
+}
+
+/* Amélioration de la lisibilité du texte justifié */
+.prose .text-justify {
+  hyphens: auto;
+  word-spacing: 0.1em;
+}
+
+/* Styles spécifiques pour les listes justifiées */
+.prose ul li,
+.prose ol li {
+  text-align: justify;
+}
+
